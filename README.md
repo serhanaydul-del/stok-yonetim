@@ -105,4 +105,5 @@ manage.py               Django komut satırı aracı
 
 ## Geliştiriciler
 
-- Serhan Aydın
+- Serhan Aydul
+
