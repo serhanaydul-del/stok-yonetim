@@ -1,0 +1,75 @@
+{% extends "products/base.html" %}
+
+{% block title %}
+Ürün Sil
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-danger text-white">
+
+                <h3 class="mb-0">
+
+                    Ürün Sil
+
+                </h3>
+
+            </div>
+
+            <div class="card-body">
+
+                <p class="fs-5">
+
+                    <strong>
+
+                        {{ product.name }}
+
+                    </strong>
+
+                    isimli ürünü silmek istediğinize emin misiniz?
+
+                </p>
+
+                <p>
+
+                    Bu işlem geri alınamaz.
+
+                </p>
+
+                <form method="post">
+
+                    {% csrf_token %}
+
+                    <button
+                        type="submit"
+                        class="btn btn-danger">
+
+                        Evet, Sil
+
+                    </button>
+
+                    <a
+                        href="{% url 'product_list' %}"
+                        class="btn btn-secondary">
+
+                        Vazgeç
+
+                    </a>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

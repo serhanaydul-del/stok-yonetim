@@ -1,0 +1,244 @@
+{% extends "products/base.html" %}
+
+{% block title %}
+Yeni Ürün
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-7">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-success text-white">
+    <h3 class="mb-0">
+        {% if edit %}
+            Ürünü Düzenle
+        {% else %}
+            Yeni Ürün Ekle
+        {% endif %}
+    </h3>
+</div>
+
+                <div class="card-body">
+
+                    <form method="post">
+
+                        {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+
+                        <!-- Ürün Adı -->
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Ürün Adı
+                            </label>
+
+                            {{ form.name }}
+
+                            {{ form.name.errors }}
+                        </div>
+
+                        <!-- Kategori -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Kategori
+
+                            </label>
+
+                            <div class="d-flex gap-2">
+
+                                <div class="flex-grow-1">
+
+                                    {{ form.category }}
+
+                                </div>
+
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-success"
+                                    id="show-category-btn">
+
+                                    + Yeni Kategori
+
+                                </button>
+
+                            </div>
+
+                            {{ form.category.errors }}
+
+                        </div>
+
+                        <!-- Yeni kategori -->
+
+                        <div
+                            class="mb-3"
+                            id="new-category-div"
+                            style="display:none;">
+
+                            <label class="form-label">
+
+                                Yeni Kategori
+
+                            </label>
+
+                            {{ form.new_category }}
+
+                            <small class="text-muted">
+
+                                Kategori listede yoksa buradan oluşturabilirsiniz.
+
+                            </small>
+
+                            {{ form.new_category.errors }}
+
+                        </div>
+
+                        <!-- Stok -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Stok
+
+                            </label>
+
+                            {{ form.stock }}
+
+                            {{ form.stock.errors }}
+
+                        </div>
+
+                        <!-- Alış -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Alış Fiyatı
+
+                            </label>
+
+                            {{ form.purchase_price }}
+
+                            {{ form.purchase_price.errors }}
+
+                        </div>
+
+                        <!-- Satış -->
+
+                        <div class="mb-4">
+
+                            <label class="form-label">
+
+                                Satış Fiyatı
+
+                            </label>
+
+                            {{ form.sale_price }}
+
+                            {{ form.sale_price.errors }}
+
+                        </div>
+
+                        <div class="d-flex gap-2">
+
+                            <button
+    type="submit"
+    class="btn btn-success">
+
+    {% if edit %}
+        Güncelle
+    {% else %}
+        Ürünü Kaydet
+    {% endif %}
+
+</button>
+
+                            <a
+                                href="{% url 'product_list' %}"
+                                class="btn btn-secondary">
+
+                                Vazgeç
+
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const button =
+document.getElementById("show-category-btn");
+
+const div =
+document.getElementById("new-category-div");
+
+const select =
+document.getElementById("category-select");
+
+button.addEventListener("click", function(){
+
+    if(div.style.display==="none"){
+
+        div.style.display="block";
+
+        select.value="";
+
+        button.innerHTML="İptal";
+
+    }
+
+    else{
+
+        div.style.display="none";
+
+        document.getElementById("id_new_category").value="";
+
+        button.innerHTML="+ Yeni Kategori";
+
+    }
+
+});
+
+select.addEventListener("change",function(){
+
+    if(select.value!=""){
+
+        div.style.display="none";
+
+        document.getElementById("id_new_category").value="";
+
+        button.innerHTML="+ Yeni Kategori";
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

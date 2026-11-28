@@ -1,0 +1,204 @@
+{% extends "products/base.html" %}
+
+{% block title %}
+Yeni Satış
+{% endblock %}
+
+{% block content %}
+
+<div class="col-lg-7">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+
+            <h4 class="mb-0">
+                <i class="bi bi-cart-plus"></i>
+                Yeni Satış
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Ürün
+                    </label>
+
+                    {{ form.product }}
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            Mevcut Stok
+                        </label>
+
+                        <input
+                            id="stock"
+                            class="form-control"
+                            readonly>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            Alış Fiyatı
+                        </label>
+
+                        <input
+                            id="purchase_price"
+                            class="form-control"
+                            readonly>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            Satış Fiyatı
+                        </label>
+
+                        <input
+                            id="sale_price"
+                            class="form-control"
+                            readonly>
+
+                    </div>
+
+                </div>
+
+                <div class="mt-3 mb-3">
+
+                    <label class="form-label">
+                        Satış Miktarı
+                    </label>
+
+                    {{ form.quantity }}
+
+                </div>
+
+                <div
+                    id="stock-warning"
+                    class="alert alert-danger d-none">
+
+                    Bu ürünün stoğu kalmamış!
+
+                </div>
+
+                <div class="d-grid">
+
+                    <button
+                        id="saveBtn"
+                        class="btn btn-success btn-lg">
+
+                        <i class="bi bi-check-circle"></i>
+
+                        Satışı Kaydet
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const productSelect = document.getElementById("id_product");
+const quantityInput = document.getElementById("id_quantity");
+
+const stockInput = document.getElementById("stock");
+const purchaseInput = document.getElementById("purchase_price");
+const saleInput = document.getElementById("sale_price");
+
+const warning = document.getElementById("stock-warning");
+const saveBtn = document.getElementById("saveBtn");
+
+let currentStock = 0;
+
+function checkQuantity(){
+
+    const qty = Number(quantityInput.value);
+
+    if(qty > currentStock){
+
+        warning.classList.remove("d-none");
+        warning.innerHTML = "Yetersiz stok! Mevcut stok : " + currentStock;
+
+        saveBtn.disabled = true;
+
+    }else{
+
+        if(currentStock > 0){
+
+            warning.classList.add("d-none");
+
+        }
+
+        saveBtn.disabled = false;
+    }
+
+}
+
+productSelect.addEventListener("change", function(){
+
+    if(!this.value){
+
+        return;
+    }
+
+    fetch("/api/product/" + this.value + "/")
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        currentStock = data.stock;
+
+        stockInput.value = data.stock;
+
+        purchaseInput.value = data.purchase_price + " ₺";
+
+        saleInput.value = data.sale_price + " ₺";
+
+        if(data.stock == 0){
+
+            warning.classList.remove("d-none");
+
+            warning.innerHTML = "Bu ürünün stoğu kalmamış.";
+
+            saveBtn.disabled = true;
+
+        }else{
+
+            warning.classList.add("d-none");
+
+            saveBtn.disabled = false;
+
+        }
+
+    });
+
+});
+
+quantityInput.addEventListener("input", checkQuantity);
+
+</script>
+
+{% endblock %}

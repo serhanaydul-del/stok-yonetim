@@ -1,0 +1,227 @@
+{% extends "products/base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="row g-4">
+
+    <div class="col-md-3">
+        <div class="card shadow border-0 h-100">
+            <div class="card-body text-center">
+
+                <i class="bi bi-cash-stack text-success display-5"></i>
+
+                <h6 class="text-muted mt-2">
+                    Bugünkü Ciro
+                </h6>
+
+                <h3 class="text-success">
+                    {{ today_revenue }} ₺
+                </h3>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow border-0 h-100">
+            <div class="card-body text-center">
+
+                <i class="bi bi-graph-up-arrow text-primary display-5"></i>
+
+                <h6 class="text-muted mt-2">
+                    Bugünkü Kâr
+                </h6>
+
+                <h3 class="text-primary">
+                    {{ today_profit }} ₺
+                </h3>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow border-0 h-100">
+            <div class="card-body text-center">
+
+                <i class="bi bi-box-seam text-dark display-5"></i>
+
+                <h6 class="text-muted mt-2">
+                    Toplam Ürün
+                </h6>
+
+                <h3>
+                    {{ total_products }}
+                </h3>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow border-0 h-100">
+            <div class="card-body text-center">
+
+                <i class="bi bi-exclamation-triangle-fill text-danger display-5"></i>
+
+                <h6 class="text-muted mt-2">
+                    Kritik Stok
+                </h6>
+
+                {% if critical_products > 0 %}
+                    <h3 class="text-danger">
+                        {{ critical_products }}
+                    </h3>
+                {% else %}
+                    <h3 class="text-success">
+                        0
+                    </h3>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row mt-4">
+
+    <div class="col-lg-7">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-success text-white">
+
+                <h5 class="mb-0">
+                    <i class="bi bi-bar-chart-line"></i>
+                    Son Satış Grafiği
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="salesChart" height="120"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-5">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-success text-white">
+
+                <h5 class="mb-0">
+                    <i class="bi bi-clock-history"></i>
+                    Son Satışlar
+                </h5>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle mb-0">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>Tarih</th>
+                            <th>Ürün</th>
+                            <th>Adet</th>
+                            <th>Ciro</th>
+                            <th>Kâr</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for sale in last_sales %}
+
+                        <tr>
+
+                            <td>{{ sale.created_at|date:"d.m.Y H:i" }}</td>
+
+                            <td>{{ sale.product.name }}</td>
+
+                            <td>
+                                <span class="badge bg-primary">
+                                    {{ sale.quantity }}
+                                </span>
+                            </td>
+
+                            <td class="text-success">
+                                {{ sale.total_revenue }} ₺
+                            </td>
+
+                            <td class="text-primary">
+                                {{ sale.gross_profit }} ₺
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="5" class="text-center text-muted">
+                                Henüz satış yapılmamış.
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+
+const ctx = document.getElementById("salesChart");
+
+new Chart(ctx, {
+    type: "bar",
+    data: {
+        labels: {{ chart_labels|safe }},
+        datasets: [{
+            label: "Satış Tutarı (₺)",
+            data: {{ chart_values|safe }},
+            backgroundColor: "#198754",
+            borderColor: "#198754",
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+
+</script>
+
+{% endblock %}

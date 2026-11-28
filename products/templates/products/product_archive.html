@@ -1,0 +1,64 @@
+{% extends "products/base.html" %}
+
+{% block title %}
+Ürün Arşivi
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    📁 Ürün Arşivi
+</h2>
+
+<table class="table table-striped">
+
+    <thead>
+
+        <tr>
+            <th>Ürün</th>
+            <th>Kategori</th>
+            <th>Stok</th>
+            <th>İşlem</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for product in products %}
+
+        <tr>
+
+            <td>{{ product.name }}</td>
+
+            <td>{{ product.category }}</td>
+
+            <td>{{ product.stock }}</td>
+
+            <td>
+
+                Yakında...
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+
+            <td colspan="4">
+
+                Arşivde ürün bulunmuyor.
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}
